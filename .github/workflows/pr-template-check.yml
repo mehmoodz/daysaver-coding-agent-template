@@ -1,0 +1,43 @@
+name: PR Template Check
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+  workflow_dispatch:
+
+jobs:
+  validate-pr-body:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Validate required PR sections
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const body = context.payload.pull_request?.body || "";
+            const required = [
+              "## Plan",
+              "## Approval",
+              "## Changes",
+              "## Tests",
+              "## Review Notes"
+            ];
+
+            const missing = required.filter((section) => !body.includes(section));
+            if (missing.length > 0) {
+              core.setFailed(`Missing required PR sections: ${missing.join(", ")}`);
+              return;
+            }
+
+            const emptySections = required.filter((section, index) => {
+              const start = body.indexOf(section);
+              const end = index + 1 < required.length
+                ? body.indexOf(required[index + 1], start + section.length)
+                : body.length;
+              const content = body.slice(start + section.length, end).trim();
+              const stripped = content.replace(/- \[ \].*/g, "").replace(/\s+/g, "");
+              return stripped.length === 0;
+            });
+
+            if (emptySections.length > 0) {
+              core.setFailed(`Required PR sections must include details, not only empty checklist items: ${emptySections.join(", ")}`);
+            }

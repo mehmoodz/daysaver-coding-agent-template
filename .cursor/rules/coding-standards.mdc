@@ -1,0 +1,9 @@
+---
+description: Coding standards shim — full doc in docs/agent/
+globs:
+  - "**/*.{ts,tsx,js,jsx}"
+alwaysApply: false
+---
+# Coding standards (Cursor)
+
+Follow [docs/agent/coding-standards.md](../docs/agent/coding-standards.md).

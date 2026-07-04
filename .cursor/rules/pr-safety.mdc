@@ -1,0 +1,11 @@
+---
+description: Git, commit, and PR guardrails (Cursor enforcement)
+alwaysApply: true
+---
+# Git and PR policy (Cursor)
+
+Follow the canonical policy in [docs/agent/git-policy.md](../docs/agent/git-policy.md).
+
+Cursor-specific:
+- Before `gh pr create`, show draft title and body and wait for user approval.
+- `git push`, `gh pr create`, `gh pr merge`, and `git push --force` are gated by `.cursor/hooks/ask-before-git-publish.sh`.

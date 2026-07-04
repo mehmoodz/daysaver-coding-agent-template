@@ -1,0 +1,55 @@
+# {{PROJECT_NAME}} — Agent Guide
+
+{{ONE_LINE_DESCRIPTION}}. {{STACK_SUMMARY}}.
+
+## Repo layout
+
+| Path | Purpose |
+|------|---------|
+| `{{SOURCE_ROOT}}/` | Application source |
+| `{{TEST_ROOT}}/` | Tests |
+| `.github/skills/` | Bugbot review references + composed skills |
+| `.cursor/BUGBOT.md` | Bugbot default adversarial PR review |
+| `.claude/skills/` | On-demand project playbooks |
+
+## Commands
+
+```bash
+{{INSTALL_CMD}}
+{{DEV_CMD}}
+{{TEST_CMD}}
+{{BUILD_CMD}}
+```
+
+Pre-push hook (if configured): `{{TEST_CMD}}` + `{{BUILD_CMD}}`.
+
+## Skills — read before acting
+
+1. **Superpowers (primary)** — `/add-plugin superpowers` in Cursor; invoke `using-superpowers` every session.
+2. **Stack plugins** — {{STACK_SKILLS}} per task.
+3. **Project** — {{PROJECT_SKILLS}}.
+
+## Progressive disclosure
+
+Read the doc that matches your task. Full detail lives in `docs/agent/`.
+
+| Doc | Purpose |
+|-----|---------|
+| [docs/agent/skills.md](docs/agent/skills.md) | Superpowers, stack, and project skill routing |
+| [docs/agent/workflow.md](docs/agent/workflow.md) | Superpowers lifecycle |
+| [docs/agent/git-policy.md](docs/agent/git-policy.md) | Canonical git/PR/security policy (all agents) |
+| [docs/agent/coding-standards.md](docs/agent/coding-standards.md) | Code conventions for this stack |
+| [docs/agent/testing.md](docs/agent/testing.md) | Test pyramid and verification |
+| [docs/agent/pr-review.md](docs/agent/pr-review.md) | Bugbot adversarial PR review |
+| [docs/agent/improvement.md](docs/agent/improvement.md) | Optional skill-quality research loop |
+| [docs/agent/cursor-setup.md](docs/agent/cursor-setup.md) | Cursor rules, hooks, publish gate |
+
+**Workflow (summary):** brainstorm → plan → TDD → verify → finish branch.
+
+## Git and PR
+
+**Never** branch, commit, push, or open a PR unless the user explicitly asks. Never invent authors or assignees. Do not push to `main`. Show draft PR title/body before `gh pr create`. See [docs/agent/git-policy.md](docs/agent/git-policy.md).
+
+## Security
+
+Never commit secrets. Do not read or suggest committing `.env` or `.env*.local` files.

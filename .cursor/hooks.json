@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "hooks": {
+    "beforeShellExecution": [
+      {
+        "command": ".cursor/hooks/ask-before-git-publish.sh",
+        "matcher": "gh pr create|git push|gh pr merge|git push --force",
+        "failClosed": true
+      }
+    ]
+  }
+}
