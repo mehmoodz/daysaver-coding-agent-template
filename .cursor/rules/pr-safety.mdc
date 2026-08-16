@@ -4,7 +4,7 @@ alwaysApply: true
 ---
 # Git and PR policy (Cursor)
 
-Follow the canonical policy in [docs/agent/git-policy.md](../docs/agent/git-policy.md).
+Follow the canonical policy in [docs/agent/git-policy.md](../../docs/agent/git-policy.md).
 
 Cursor-specific:
 - Before `gh pr create`, show draft title and body and wait for user approval.

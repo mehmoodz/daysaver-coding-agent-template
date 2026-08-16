@@ -50,6 +50,7 @@ Read PR body sections, full diff, config delta (`package.json`, lockfile, tsconf
 | Business logic | [project-domains.md](references/project-domains.md) |
 | UI/UX | `.github/skills/web-design-guidelines/` (if installed) |
 | React perf | `.github/skills/vercel-react-best-practices/` (if installed) |
+| Composition, server/client split | `.github/skills/vercel-composition-patterns/` (if installed) |
 
 Install composed skills: `scripts/install-github-review-skills.sh`
 

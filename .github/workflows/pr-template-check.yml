@@ -34,10 +34,13 @@ jobs:
                 ? body.indexOf(required[index + 1], start + section.length)
                 : body.length;
               const content = body.slice(start + section.length, end).trim();
-              const stripped = content.replace(/- \[ \].*/g, "").replace(/\s+/g, "");
+              const stripped = content
+                .replace(/<!--[\s\S]*?-->/g, "")   // unedited template placeholders
+                .replace(/- \[ \].*/g, "")          // unticked checklist items
+                .replace(/\s+/g, "");
               return stripped.length === 0;
             });
 
             if (emptySections.length > 0) {
-              core.setFailed(`Required PR sections must include details, not only empty checklist items: ${emptySections.join(", ")}`);
+              core.setFailed(`Required PR sections must include real content — placeholder comments and empty checklists do not count: ${emptySections.join(", ")}`);
             }
