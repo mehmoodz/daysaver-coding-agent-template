@@ -2,15 +2,43 @@
 
 {{ONE_LINE_DESCRIPTION}}. {{STACK_SUMMARY}}.
 
+## Non-negotiables
+
+If you read nothing else on this page:
+
+1. **No non-trivial code before a design doc the user has approved** — [design-docs.md](docs/agent/design-docs.md)
+2. **No failing test, no production code** — and you must watch it fail — [tdd.md](docs/agent/tdd.md)
+3. **No completion claim without running the command in this message** — [tdd.md](docs/agent/tdd.md#the-verification-gate)
+4. **No non-trivial change is done until sub-agents that didn't write it have audited the diff** — always, without being asked — [independent-verification](.claude/skills/independent-verification/SKILL.md)
+5. **Never branch, commit, push, or open a PR unless explicitly asked** — [git-policy.md](docs/agent/git-policy.md)
+6. **Never commit secrets**; never read or stage `.env` / `.env*.local`
+
+## How work happens here
+
+| # | Step | Read |
+|---|------|------|
+| 1 | Invoke skills before acting — `using-superpowers` every session | [skills.md](docs/agent/skills.md) |
+| 2 | Grep the learning log for the area you're touching | [pr-retro.md](agent-learning/pr-retro.md) |
+| 3 | Brainstorm / grill the design; state assumptions, surface ambiguity | [design-docs.md](docs/agent/design-docs.md) |
+| 4 | **Write or update the design doc → user approves → only then code** | [design-docs.md](docs/agent/design-docs.md) |
+| 5 | Implement: TDD + `codebase-design` + your stack's quality skill | [tdd.md](docs/agent/tdd.md), [coding-standards.md](docs/agent/coding-standards.md) |
+| 6 | Independent sub-agent audit — Standards / Spec / Gaps | [independent-verification](.claude/skills/independent-verification/SKILL.md) |
+| 7 | Verify locally; report Verified vs Not verified separately | [testing.md](docs/agent/testing.md) |
+| 8 | Finish; append a retro entry; PR only if asked | [git-policy.md](docs/agent/git-policy.md) |
+
+**Steps 4 and 6 are the two gates** — everything else can flex, those two cannot. Detail: [workflow.md](docs/agent/workflow.md). Full doc map and which file owns which rule: [docs/agent/README.md](docs/agent/README.md).
+
 ## Repo layout
 
 | Path | Purpose |
 |------|---------|
 | `{{SOURCE_ROOT}}/` | Application source |
 | `{{TEST_ROOT}}/` | Tests |
+| `specs/` | Design docs — `YYYY-MM-DD-<topic>-design.md`, written before code |
+| `agent-learning/pr-retro.md` | Learning log — grep before coding, append before every PR |
+| `.claude/skills/` | Project playbooks |
 | `.github/skills/` | Bugbot review references + composed skills |
-| `.cursor/BUGBOT.md` | Bugbot default adversarial PR review |
-| `.claude/skills/` | On-demand project playbooks |
+| `.cursor/BUGBOT.md` | Bugbot adversarial PR review |
 
 ## Commands
 
@@ -23,33 +51,40 @@
 
 Pre-push hook (if configured): `{{TEST_CMD}}` + `{{BUILD_CMD}}`.
 
-## Skills — read before acting
+## Skills
 
-1. **Superpowers (primary)** — `/add-plugin superpowers` in Cursor; invoke `using-superpowers` every session.
-2. **Stack plugins** — {{STACK_SKILLS}} per task.
-3. **Project** — {{PROJECT_SKILLS}}.
+1. **Superpowers (process spine)** — `/add-plugin superpowers`; `using-superpowers` every session. Not installed? [tdd.md](docs/agent/tdd.md) is the floor — the rules still apply.
+2. **Karpathy guidelines (always on)** — think before coding, simplicity first, surgical changes, goal-driven execution. Every changed line traces to the request.
+3. **Matt Pocock skills** — `codebase-design` on every non-trivial change; `grill-me` before designs; `diagnosing-bugs` for bugs.
+4. **Stack quality** — {{STACK_SKILLS}}, for whatever stack the task touches.
+5. **Project** — `independent-verification` before done; {{PROJECT_SKILLS}}.
 
-## Progressive disclosure
+The packs overlap. Install commands and one-winner-per-job routing: [skills.md](docs/agent/skills.md).
 
-Read the doc that matches your task. Full detail lives in `docs/agent/`.
+## Find the right doc
 
-| Doc | Purpose |
-|-----|---------|
-| [docs/agent/skills.md](docs/agent/skills.md) | Superpowers, stack, and project skill routing |
-| [docs/agent/workflow.md](docs/agent/workflow.md) | Superpowers lifecycle |
-| [docs/agent/git-policy.md](docs/agent/git-policy.md) | Canonical git/PR/security policy (all agents) |
-| [docs/agent/coding-standards.md](docs/agent/coding-standards.md) | Code conventions for this stack |
-| [docs/agent/testing.md](docs/agent/testing.md) | Test pyramid and verification |
-| [docs/agent/pr-review.md](docs/agent/pr-review.md) | Bugbot adversarial PR review |
-| [docs/agent/improvement.md](docs/agent/improvement.md) | Optional skill-quality research loop |
-| [docs/agent/cursor-setup.md](docs/agent/cursor-setup.md) | Cursor rules, hooks, publish gate |
-
-**Workflow (summary):** brainstorm → plan → TDD → verify → finish branch.
+| Read when | Doc |
+|-----------|-----|
+| Starting any task | [skills.md](docs/agent/skills.md), [workflow.md](docs/agent/workflow.md) |
+| Before writing code | [design-docs.md](docs/agent/design-docs.md) |
+| While writing code | [coding-standards.md](docs/agent/coding-standards.md), [tdd.md](docs/agent/tdd.md) |
+| Touching {{INVARIANT_AREAS}} | [domain-invariants.md](docs/agent/domain-invariants.md) |
+| Deciding what to test, and at which layer | [testing.md](docs/agent/testing.md) |
+| The app won't boot / no `.env` | [environment.md](docs/agent/environment.md) |
+| Committing, opening a PR | [git-policy.md](docs/agent/git-policy.md) |
+| Reviewing a PR | [pr-review.md](docs/agent/pr-review.md) |
+| Setting up Cursor | [cursor-setup.md](docs/agent/cursor-setup.md) |
+| Improving these instructions | [improvement.md](docs/agent/improvement.md) |
 
 ## Git and PR
 
-**Never** branch, commit, push, or open a PR unless the user explicitly asks. Never invent authors or assignees. Do not push to `main`. Show draft PR title/body before `gh pr create`. See [docs/agent/git-policy.md](docs/agent/git-policy.md).
+Publishing rules are non-negotiable #5 above. Two things that trip agents up:
+
+- **Every PR body must use `.github/pull_request_template.md`** with real content under `## Plan`, `## Approval`, `## Changes`, `## Tests`, `## Review Notes` — CI rejects PRs that miss or under-fill these. Link the approved design doc from `## Plan`.
+- **Before opening every PR**, append one entry (1-3 bullets) to [agent-learning/pr-retro.md](agent-learning/pr-retro.md): the most useful non-obvious thing learned, naming the file/helper/column so the next agent can `grep` it.
+
+Full policy: [git-policy.md](docs/agent/git-policy.md).
 
 ## Security
 
-Never commit secrets. Do not read or suggest committing `.env` or `.env*.local` files.
+Beyond non-negotiable #6: {{INVARIANT_SUMMARY_LINE}} — see [domain-invariants.md](docs/agent/domain-invariants.md) before changing {{INVARIANT_AREAS}}. Delete this section and that doc if the repo has no such hard boundary.

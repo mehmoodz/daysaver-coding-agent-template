@@ -20,9 +20,31 @@ Globs: `**/*.{ts,tsx}` (adjust for stack) — link to `docs/agent/coding-standar
 
 Executable; returns `permission: "ask"` for publish commands.
 
+### `.cursor/settings.json`
+
+Enables the Superpowers plugin for everyone who opens this repo in Cursor:
+
+```json
+{ "plugins": { "superpowers": { "enabled": true } } }
+```
+
+Each developer still installs the plugin once (`/add-plugin superpowers`); this file only
+saves them from enabling it per repo.
+
 ### `.cursor/BUGBOT.md`
 
 Bugbot adversarial PR playbook — links to `.github/skills/adversarial-pr-review/`. See [pr-review.md](pr-review.md).
+
+## Project skills in Cursor
+
+Project playbooks live in `.claude/skills/` (`onboard-repo`, `independent-verification`,
+`adversarial-pr-review`). If Cursor does not pick them up from there, mirror each into
+`.cursor/skills/` — a symlink per skill keeps one source of truth:
+
+```bash
+mkdir -p .cursor/skills
+for s in .claude/skills/*/; do ln -sfn "../../$s" ".cursor/skills/$(basename "$s")"; done
+```
 
 ## Superpowers
 

@@ -6,4 +6,4 @@ alwaysApply: false
 ---
 # Coding standards (Cursor)
 
-Follow [docs/agent/coding-standards.md](../docs/agent/coding-standards.md).
+Follow [docs/agent/coding-standards.md](../../docs/agent/coding-standards.md).
